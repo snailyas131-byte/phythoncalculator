@@ -97,6 +97,8 @@ class CalculatorApp:
         self.root = root
         self.root.title("Python Calculator")
         self.root.resizable(False, False)
+        self.root.configure(bg="#f3f6fb")
+        self.root.geometry("360x520")
 
         self.display_var = tk.StringVar(value="")
         display = tk.Entry(
@@ -105,8 +107,11 @@ class CalculatorApp:
             justify="right",
             font=("Segoe UI", 20),
             bd=8,
+            relief="flat",
+            bg="#ffffff",
+            fg="#0f172a",
         )
-        display.grid(row=0, column=0, columnspan=5, sticky="nsew", padx=8, pady=8)
+        display.grid(row=0, column=0, columnspan=5, sticky="nsew", padx=10, pady=10)
         display.focus_set()
 
         buttons = [
@@ -122,7 +127,10 @@ class CalculatorApp:
                 text=label,
                 width=6,
                 height=2,
-                font=("Segoe UI", 13),
+                font=("Segoe UI", 13, "bold"),
+                bg="#ffffff",
+                fg="#0f172a",
+                relief="flat",
                 command=lambda value=label: self.handle_button(value),
             )
             button.grid(row=row, column=col, padx=4, pady=4)
@@ -132,7 +140,10 @@ class CalculatorApp:
             text="=",
             width=14,
             height=2,
-            font=("Segoe UI", 13),
+            font=("Segoe UI", 13, "bold"),
+            bg="#2563eb",
+            fg="#ffffff",
+            relief="flat",
             command=self.calculate,
         )
         equals_btn.grid(row=5, column=0, columnspan=3, padx=4, pady=4)
@@ -142,7 +153,10 @@ class CalculatorApp:
             text="⌫",
             width=14,
             height=2,
-            font=("Segoe UI", 13),
+            font=("Segoe UI", 13, "bold"),
+            bg="#f59e0b",
+            fg="#ffffff",
+            relief="flat",
             command=self.backspace,
         )
         back_btn.grid(row=5, column=3, columnspan=2, padx=4, pady=4)
@@ -156,10 +170,7 @@ class CalculatorApp:
             self.clear()
             return
         current = self.display_var.get()
-        if value in {"+", "-", "*", "/", "^", "%", "(", ")", "."}:
-            self.display_var.set(current + value)
-        else:
-            self.display_var.set(current + value)
+        self.display_var.set(current + value)
 
     def clear(self):
         self.display_var.set("")
